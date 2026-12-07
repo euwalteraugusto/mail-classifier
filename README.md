@@ -1,5 +1,7 @@
 # 📧 Mail Classifier Service
 
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white) ![Groq](https://img.shields.io/badge/LLM-Groq-F55036) [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-green.svg)](LICENSE)
+
 Serviço **Fullstack** para classificação automática de e-mails corporativos. O sistema utiliza **IA Generativa (Llama 3.1)** para realizar uma análise semântica profunda e separar mensagens que exigem ação (produtivas) de ruídos informativos (improdutivas).
 
 ---
