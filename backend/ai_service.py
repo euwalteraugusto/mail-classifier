@@ -9,10 +9,11 @@ load_dotenv()
 # Busca a chave de forma segura
 api_key = os.getenv("GROQ_API_KEY")
 client = Groq(api_key=api_key)
+MODEL_ID = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
 
 def classify_email(raw_text):
     """
-    Classificação de e-mail utilizando Llama 3 via Groq.
+    Classificação de e-mail via LLM (Groq).
     """
     try:
         chat_completion = client.chat.completions.create(
@@ -28,7 +29,7 @@ def classify_email(raw_text):
                         "documentos anexos importantes ou perguntas sobre status.\n"
                         "- IMPRODUTIVO: Apenas saudações, agradecimentos, mensagens automáticas de 'out of office', "
                         "confirmações simples (ex: 'ok', 'ciente') ou conversas casuais.\n\n"
-                        "Exemplo de saída: {\"label\": \"Produtivo\", \"source\": \"Llama 3 (Justificativa curta)\"}"
+                        "Exemplo de saída: {\"label\": \"Produtivo\", \"source\": \"Justificativa curta em uma frase\"}"
                     )
                 },
                 {
@@ -36,8 +37,9 @@ def classify_email(raw_text):
                     "content": f"Classifique este e-mail: '{raw_text}'"
                 }
             ],
-            model="llama-3.1-8b-instant", # Modelo rápido e gratuito
-            response_format={"type": "json_object"} # Resposta em JSON
+            model=MODEL_ID, # Configurável via GROQ_MODEL (modelos da Groq mudam com o tempo)
+            response_format={"type": "json_object"}, # Resposta em JSON
+            temperature=0 # Saída determinística para classificação
         )
 
         # Parse da resposta
@@ -47,7 +49,7 @@ def classify_email(raw_text):
         # Padronizando o retorno para o seu app.py
         return {
             "label": label_returned,
-            "source": res_content.get("source", "Llama 3 Analysis")
+            "source": res_content.get("source", "Sem justificativa")
         }
 
     except Exception as e:
